@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PAH! QUE RICO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" defer crossorigin="anonymous"></script>
+<style>
+:root{--bg:#121212;--or:#FF7A1A;--red:#D62828;--cream:#F3E9DC;--ink:#1a1a1a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px);background:var(--bg)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:'Bebas Neue','Oswald','Arial Narrow',Impact,sans-serif;letter-spacing:.02em;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:12}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--cream);outline-offset:2px}
+header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:14px 14px 6px;min-height:72px}
+#home{width:52px;height:52px;border-radius:50%;background:var(--or);display:grid;place-items:center;font-size:24px;color:#fff}
+#title{margin:0;text-align:center;font-weight:400;font-size:30px;line-height:1;color:var(--or)}
+#login{font:inherit;font-size:20px;background:none;color:var(--cream);border:2px solid var(--or);border-radius:999px;padding:8px 16px;cursor:pointer}
+#bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;gap:10px;justify-content:flex-end;padding:8px 14px;background:var(--bg)}
+#bar button{font:inherit;font-size:20px;border-radius:999px;padding:8px 16px;border:2px solid var(--or);background:none;color:var(--cream);cursor:pointer}
+#save{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+#bar button:disabled{opacity:.6}
+main{padding:0 18px 40px;max-width:520px;margin:0 auto}
+.view{display:flex;flex-direction:column;align-items:center}
+.logo{display:block;margin-top:8px;width:140px;height:140px;border-radius:50%}
+.mascot{position:relative;animation:bob 3.4s ease-in-out infinite}
+.mascot img{display:block;width:100%;height:auto}
+.m1{width:min(76vw,300px);margin:10px 0 6px}
+.lid{position:absolute;border-radius:50%;background:var(--skin);border-bottom:3px solid #7a3f12;transform:scaleY(0);transform-origin:50% 0;animation:blink 10s -8s infinite;box-sizing:border-box}
+@keyframes bob{50%{transform:translateY(-9px) rotate(1.2deg)}}
+@keyframes blink{0%,96%,100%{transform:scaleY(0)}98%{transform:scaleY(1)}}
+@keyframes breathe{50%{transform:scale(1.04)}}
+h2{margin:14px 0 0;font-weight:400;font-size:40px;line-height:1;text-align:center;color:var(--cream)}
+.sub{margin:6px 0 20px;font-size:24px;text-align:center;color:#d9c9b2}
+.btns{display:flex;flex-direction:column;gap:16px;width:100%}
+.btn{display:flex;align-items:center;justify-content:center;gap:14px;background:var(--or);color:var(--cream);border-radius:999px;padding:14px 22px;font-size:34px;line-height:1;position:relative;min-height:64px}
+.btn i,.btn svg{font-size:30px}
+.btn .ic{position:absolute;left:22px;display:flex}
+.btns.sm{margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;width:100%}
+body.edit .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.card{background:var(--cream);color:var(--ink);border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px}
+.ph{position:relative;aspect-ratio:4/3;background:#2a2018;display:grid;place-items:center;font-size:42px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.up{position:absolute;inset:auto 6px 6px;background:var(--red);color:#fff;font-size:16px;padding:4px 6px;border-radius:999px;cursor:pointer}
+.nm{margin:8px 4px 0;font-size:19px;line-height:1}
+.pr{margin:4px auto 0;font-size:26px;line-height:1;color:var(--red)}
+input.in{display:block;width:calc(100% - 12px);margin:6px auto 0;font:inherit;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);text-align:center;padding:2px}
+input.nm.in{font-size:20px}
+input.pr.in{font-size:24px;color:var(--red);border-color:var(--red)}
+.del{display:block;margin:8px auto 0;font:inherit;font-size:17px;background:none;color:var(--red);border:2px solid var(--red);border-radius:999px;padding:2px 14px;cursor:pointer}
+.card.add{display:grid;place-items:center;min-height:200px;font:inherit;font-size:80px;color:var(--or);background:none;border:3px dashed var(--or);cursor:pointer;padding:0}
+#gate{position:fixed;inset:0;background:rgba(0,0,0,.82);display:grid;place-items:center;z-index:20;padding:18px}
+.box{background:var(--cream);color:var(--ink);border-radius:18px;padding:18px;max-width:380px;width:100%;font-family:system-ui,sans-serif;letter-spacing:0}
+.box h3{margin:0 0 6px;font:400 30px 'Bebas Neue','Arial Narrow',Impact,sans-serif;letter-spacing:.02em}
+.box p{font-size:14px;line-height:1.4;margin:0 0 10px}
+.box input{width:100%;font-size:16px;padding:10px;border:2px solid var(--ink);border-radius:10px;margin-bottom:10px}
+.box .row{display:flex;gap:10px;justify-content:flex-end}
+.box button{font:inherit;font-size:16px;padding:8px 16px;border-radius:999px;border:2px solid var(--ink);background:none;cursor:pointer}
+.box #ok{background:var(--red);border-color:var(--red);color:#fff}
+#corner{position:fixed;right:0;bottom:0;width:min(46vw,210px);transform:translate(105%,45%);transition:transform .9s cubic-bezier(.2,.9,.3,1.15);pointer-events:none;padding-bottom:env(safe-area-inset-bottom,0px)}
+#corner.in{transform:none}
+#corner .mascot{animation:breathe 4s ease-in-out infinite;transform-origin:100% 100%}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--cream);color:var(--ink);font-size:22px;padding:10px 18px;border-radius:999px;opacity:0;transition:.25s;pointer-events:none;z-index:30;text-align:center;max-width:90vw}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.mascot,.lid{animation:none}#corner{transition:none}}
+</style></head><body>
+<header>
+<a id="home" href="#inicio" aria-label="Ir al inicio"><i class="fa-solid fa-house"></i></a>
+<h1 id="title"></h1>
+<button id="login" type="button">Editar</button>
+</header>
+<div id="bar" hidden><button id="save" type="button">Guardar cambios</button><button id="exit" type="button">Salir</button></div>
+<main>
+<section class="view" id="v-inicio">
+<img class="logo" src="logo.webp" alt="PAH! QUE RICO">
+<div class="mascot m1"><img src="main.webp" alt="Mascota de la casa, una empanada cocinera"><i class="lid" style="left:40.8%;top:35.6%;width:10.7%;height:11.9%;--skin:rgb(241,189,103)"></i><i class="lid" style="left:60.5%;top:35.6%;width:10.7%;height:11.9%;--skin:rgb(235,169,84)"></i></div>
+<h2>Delicias artesanales</h2>
+<p class="sub">Comida casera, sabor auténtico</p>
+<nav class="btns">
+<a class="btn" href="#productos">Qué vendemos</a>
+<a class="btn" href="#contactos">Contactos</a>
+<a class="btn" href="#redes">Redes</a>
+</nav>
+</section>
+<section class="view" id="v-productos" hidden><div class="grid" id="grid"></div></section>
+<section class="view" id="v-contactos" hidden><nav class="btns sm">
+<a class="btn" data-k="wa"><span class="ic"><i class="fa-brands fa-whatsapp"></i></span>WhatsApp</a>
+<a class="btn" data-k="mail"><span class="ic"><i class="fa-solid fa-envelope"></i></span>Gmail - Info</a>
+</nav></section>
+<section class="view" id="v-redes" hidden><nav class="btns sm">
+<a class="btn" data-k="ig"><span class="ic"><i class="fa-brands fa-instagram"></i></span>Instagram</a>
+<a class="btn" data-k="fb"><span class="ic"><i class="fa-brands fa-facebook-f"></i></span>Facebook</a>
+<a class="btn" data-k="tt"><span class="ic"><i class="fa-brands fa-tiktok"></i></span>TikTok</a>
+<a class="btn" data-k="wa"><span class="ic"><i class="fa-brands fa-whatsapp"></i></span>WhatsApp</a>
+<a class="btn" data-k="mail"><span class="ic"><i class="fa-solid fa-envelope"></i></span>Gmail</a>
+</nav></section>
+</main>
+<div id="corner" aria-hidden="true"><div class="mascot"><img src="corner.webp" alt=""><i class="lid" style="left:38.9%;top:62.7%;width:25.3%;height:13.5%;--skin:rgb(243,187,99)"></i><i class="lid" style="left:80.6%;top:48.1%;width:20.2%;height:19%;--skin:rgb(239,178,89)"></i></div></div>
+<div id="gate" hidden><div class="box">
+<h3>Entrar como dueño</h3>
+<p>Pegá tu clave de acceso de GitHub para editar los productos. Se guarda solo en este celular.</p>
+<input id="tok" type="password" autocomplete="off" placeholder="Clave de acceso">
+<div class="row"><button id="cancel" type="button">Cancelar</button><button id="ok" type="button">Entrar</button></div>
+</div></div>
+<div id="toast" role="status"></div>
+<script>
+const OWNER='AngelGonzalez2521',REPO='pah-que-rico',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
+const CFG={wa:'59892198787',mail:'pahquerico@gmail.com',ig:'https://www.instagram.com/pah_querico?bqrl=dnppNzdxMW1mM2c=',fb:'https://www.facebook.com/share/1G1R8kJxRv/',tt:'https://www.tiktok.com/@pah.que.rico?_r=1&_t=ZS-9C2ADIP7OUO'};
+const DEF=[['Picada en tabla','🍽️'],['Papas fritas','🍟'],['Empanadas','🥟'],['Aros de cebolla','🧅'],['Lahmacun','🫓'],['Tequeños','🧀'],['Refrescos','🥤']].map(([name,emo],i)=>({id:'p'+(i+1),name,emo,price:'',img:''}));
+const TITLES={inicio:'',productos:'Conoce nuestros productos',contactos:'Contactos',redes:'Redes'};
+const $=s=>document.querySelector(s);
+const ls={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let D=JSON.parse(JSON.stringify(DEF)),edit=false,dirty=false,tok=ls.get('pqr_tok'),tt;
+const H=()=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'});
+const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function route(){
+  let v=location.hash.slice(1);if(!(v in TITLES))v='inicio';
+  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+  $('#title').textContent=TITLES[v];
+  const c=$('#corner');c.classList.remove('in');
+  if(v==='contactos'){void c.offsetWidth;setTimeout(()=>c.classList.add('in'),80)}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+document.querySelectorAll('[data-k]').forEach(a=>{
+  const k=a.dataset.k,v=CFG[k];
+  if(v){a.href=k==='wa'?'https://wa.me/'+v:k==='mail'?'mailto:'+v:v;a.target='_blank';a.rel='noopener'}
+});
+function render(){
+  const g=$('#grid');g.textContent='';
+  D.forEach((it,i)=>{
+    const card=el('div','card'),ph=el('div','ph');
+    if(it.img){const im=new Image();im.src=it.img;im.alt=it.name;ph.append(im)}else ph.textContent=it.emo||'🍽️';
+    if(edit){
+      const l=el('label','up','Cambiar foto'),f=document.createElement('input');
+      f.type='file';f.accept='image/*';f.hidden=true;f.onchange=()=>photo(it,f.files[0]);l.append(f);ph.append(l);
+      const n=el('input','nm in');n.value=it.name;n.placeholder='Nombre';n.oninput=()=>{it.name=n.value;dirty=true};
+      const p=el('input','pr in');p.value=it.price;p.placeholder='$ precio';p.oninput=()=>{it.price=p.value;dirty=true};
+      const d=el('button','del','Eliminar');d.type='button';
+      d.onclick=()=>{if(confirm('¿Eliminar este producto?')){D.splice(i,1);dirty=true;render()}};
+      card.append(ph,n,p,d);
+    }else card.append(ph,el('p','nm',it.name),el('p','pr',it.price||'$ —'));
+    g.append(card);
+  });
+  if(edit){
+    const a=el('button','card add','+');a.type='button';a.setAttribute('aria-label','Agregar producto');
+    a.onclick=()=>{D.push({id:'p'+Date.now().toString(36),name:'Nuevo producto',emo:'🍽️',price:'',img:''});dirty=true;render();const c=g.children[D.length-1];if(c)c.scrollIntoView({behavior:'smooth',block:'center'})};
+    g.append(a);
+  }
+}
+function photo(it,file){
+  if(!file)return;
+  const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{
+    const s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');
+    c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+    c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    it.img=c.toDataURL('image/jpeg',.82);dirty=true;URL.revokeObjectURL(u);render();
+  };
+  im.onerror=()=>toast('No se pudo leer la foto');
+  im.src=u;
+}
+async function load(){
+  try{
+    let j;
+    if(tok){const r=await fetch(API+'data.json',{headers:H()});if(r.ok)j=JSON.parse(dec((await r.json()).content))}
+    if(!j){const r=await fetch('data.json?'+Date.now());if(r.ok)j=await r.json()}
+    D=j&&Array.isArray(j.items)?j.items:JSON.parse(JSON.stringify(DEF));
+  }catch(e){D=JSON.parse(JSON.stringify(DEF))}
+  render();
+}
+async function put(path,b64,msg){
+  let sha;const g=await fetch(API+path,{headers:H()});if(g.ok)sha=(await g.json()).sha;
+  const r=await fetch(API+path,{method:'PUT',headers:{...H(),'Content-Type':'application/json'},body:JSON.stringify({message:msg,content:b64,sha})});
+  if(!r.ok)throw new Error(r.status);
+}
+async function save(){
+  const b=$('#save');b.disabled=true;b.textContent='Guardando…';
+  try{
+    for(const it of D){if(it.img&&it.img.startsWith('data:')){
+      const path='img/'+it.id+'-'+Date.now().toString(36)+'.jpg';
+      await put(path,it.img.split(',')[1],'Foto de '+it.name);it.img=path}}
+    await put('data.json',enc(JSON.stringify({items:D},null,1)),'Actualizar productos');
+    dirty=false;toast('Guardado. Se verá en la página en 1 o 2 minutos');
+  }catch(e){toast(e.message==='401'?'La clave ya no sirve, entrá de nuevo':'No se pudo guardar ('+e.message+')')}
+  b.disabled=false;b.textContent='Guardar cambios';render();
+}
+function enter(){
+  if(!tok){$('#gate').hidden=false;$('#tok').focus();return}
+  edit=true;document.body.classList.add('edit');$('#bar').hidden=false;$('#login').hidden=true;
+  location.hash='productos';route();render();
+}
+$('#login').onclick=enter;
+$('#cancel').onclick=()=>{$('#gate').hidden=true};
+$('#ok').onclick=async()=>{
+  const t=$('#tok').value.trim();if(!t)return;
+  try{
+    const r=await fetch('https://api.github.com/repos/'+OWNER+'/'+REPO,{headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json'}});
+    const o=await r.json();if(!r.ok||!o.permissions||!o.permissions.push)throw 0;
+    tok=t;ls.set('pqr_tok',t);$('#gate').hidden=true;$('#tok').value='';await load();enter();
+  }catch(e){toast('Clave incorrecta')}
+};
+$('#exit').onclick=async()=>{
+  if(dirty&&!confirm('Hay cambios sin guardar. ¿Salir igual?'))return;
+  edit=false;dirty=false;document.body.classList.remove('edit');$('#bar').hidden=true;$('#login').hidden=false;await load();
+};
+$('#save').onclick=save;
+route();render();load();
+</script></body></html>
