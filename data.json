@@ -4,29 +4,29 @@
    "id": "p1",
    "name": "Pican 2",
    "emo": "🍽️",
-   "price": "850",
+   "price": "$850",
    "img": "img/p1-mxexlj7g.jpg"
   },
   {
    "id": "p2",
-   "name": "Papas fritas",
+   "name": "Pican 4",
    "emo": "🍟",
-   "price": "",
-   "img": ""
+   "price": "$1050",
+   "img": "img/p2-mxexqnci.jpg"
   },
   {
    "id": "p3",
-   "name": "Empanadas",
+   "name": "Pican 6",
    "emo": "🥟",
-   "price": "",
-   "img": ""
+   "price": "$1250",
+   "img": "img/p3-mxexqqfj.jpg"
   },
   {
    "id": "p4",
-   "name": "Aros de cebolla",
+   "name": "Pican 8",
    "emo": "🧅",
-   "price": "",
-   "img": ""
+   "price": "$1450",
+   "img": "img/p4-mxexqsas.jpg"
   },
   {
    "id": "p5",
