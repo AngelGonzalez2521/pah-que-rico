@@ -38,13 +38,21 @@ h2{margin:14px 0 0;font-weight:400;font-size:40px;line-height:1;text-align:cente
 .btn i,.btn svg{font-size:30px}
 .btn .ic{position:absolute;left:22px;display:flex}
 .btns.sm{margin-top:20px}
+#hint{margin:0 0 10px;font-size:20px;color:#d9c9b2;text-align:center}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;width:100%}
+.grid.cats{grid-template-columns:repeat(2,1fr);gap:14px}
 body.edit .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
 .card{background:var(--cream);color:var(--ink);border-radius:14px;overflow:hidden;text-align:center;padding-bottom:8px}
+a.card{display:block}
+.card img{-webkit-touch-callout:none;pointer-events:none}
+body.edit .card{-webkit-user-select:none;user-select:none}
+body.edit .card input{-webkit-user-select:text;user-select:text}
+.card.drag{transform:scale(1.05);box-shadow:0 10px 26px rgba(0,0,0,.7);outline:3px solid var(--or);opacity:.92;position:relative;z-index:5}
 .ph{position:relative;aspect-ratio:4/3;background:#2a2018;display:grid;place-items:center;font-size:42px}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .up{position:absolute;inset:auto 6px 6px;background:var(--red);color:#fff;font-size:16px;padding:4px 6px;border-radius:999px;cursor:pointer}
 .nm{margin:8px 4px 0;font-size:19px;line-height:1}
+.cat .nm{font-size:28px;margin:10px 4px 6px}
 .pr{margin:4px auto 0;font-size:26px;line-height:1;color:var(--red)}
 input.in{display:block;width:calc(100% - 12px);margin:6px auto 0;font:inherit;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);text-align:center;padding:2px}
 input.nm.in{font-size:20px}
@@ -84,7 +92,7 @@ input.pr.in{font-size:24px;color:var(--red);border-color:var(--red)}
 <a class="btn" href="#redes">Redes</a>
 </nav>
 </section>
-<section class="view" id="v-productos" hidden><div class="grid" id="grid"></div></section>
+<section class="view" id="v-productos" hidden><p id="hint" hidden>Dejá apretada una tarjeta para moverla</p><div class="grid" id="grid"></div></section>
 <section class="view" id="v-contactos" hidden><nav class="btns sm">
 <a class="btn" data-k="wa"><span class="ic"><i class="fa-brands fa-whatsapp"></i></span>WhatsApp</a>
 <a class="btn" data-k="mail"><span class="ic"><i class="fa-solid fa-envelope"></i></span>Gmail - Info</a>
@@ -108,22 +116,26 @@ input.pr.in{font-size:24px;color:var(--red);border-color:var(--red)}
 <script>
 const OWNER='AngelGonzalez2521',REPO='pah-que-rico',API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/contents/';
 const CFG={wa:'59892198787',mail:'pahquerico@gmail.com',ig:'https://www.instagram.com/pah_querico?bqrl=dnppNzdxMW1mM2c=',fb:'https://www.facebook.com/share/1G1R8kJxRv/',tt:'https://www.tiktok.com/@pah.que.rico?_r=1&_t=ZS-9C2ADIP7OUO'};
-const DEF=[['Picada en tabla','🍽️'],['Papas fritas','🍟'],['Empanadas','🥟'],['Aros de cebolla','🧅'],['Lahmacun','🫓'],['Tequeños','🧀'],['Refrescos','🥤']].map(([name,emo],i)=>({id:'p'+(i+1),name,emo,price:'',img:''}));
+const mk=(id,name,emo,items)=>({id,name,emo,img:'',items:items||[]});
+const DEF=[mk('c1','Picadas','🍽️'),mk('c2','Tequeños','🧀'),mk('c3','Bebidas','🥤')];
+const clone=o=>JSON.parse(JSON.stringify(o));
 const TITLES={inicio:'',productos:'Conoce nuestros productos',contactos:'Contactos',redes:'Redes'};
 const $=s=>document.querySelector(s);
 const ls={get:k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
-let D=JSON.parse(JSON.stringify(DEF)),edit=false,dirty=false,tok=ls.get('pqr_tok'),tt;
+let C=clone(DEF),edit=false,dirty=false,tok=ls.get('pqr_tok'),tt,block=false;
 const H=()=>({Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'});
 const enc=s=>btoa(unescape(encodeURIComponent(s))),dec=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,''))));
+const hash=()=>location.hash.slice(1);
+const curCat=()=>{const h=hash();return h.startsWith('cat-')?C.find(c=>c.id===h.slice(4)):null};
+const view=()=>{const h=hash();return h.startsWith('cat-')?'productos':(h in TITLES?h:'inicio')};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function route(){
-  let v=location.hash.slice(1);if(!(v in TITLES))v='inicio';
+  const v=view();
   document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
-  $('#title').textContent=TITLES[v];
   const c=$('#corner');c.classList.remove('in');
   if(v==='contactos'){void c.offsetWidth;setTimeout(()=>c.classList.add('in'),80)}
-  window.scrollTo(0,0);
+  window.scrollTo(0,0);render();
 }
 addEventListener('hashchange',route);
 addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
@@ -131,28 +143,81 @@ document.querySelectorAll('[data-k]').forEach(a=>{
   const k=a.dataset.k,v=CFG[k];
   if(v){a.href=k==='wa'?'https://wa.me/'+v:k==='mail'?'mailto:'+v:v;a.target='_blank';a.rel='noopener'}
 });
-function render(){
-  const g=$('#grid');g.textContent='';
-  D.forEach((it,i)=>{
-    const card=el('div','card'),ph=el('div','ph');
-    if(it.img){const im=new Image();im.src=it.img;im.alt=it.name;ph.append(im)}else ph.textContent=it.emo||'🍽️';
-    if(edit){
-      const l=el('label','up','Cambiar foto'),f=document.createElement('input');
-      f.type='file';f.accept='image/*';f.hidden=true;f.onchange=()=>photo(it,f.files[0]);l.append(f);ph.append(l);
-      const n=el('input','nm in');n.value=it.name;n.placeholder='Nombre';n.oninput=()=>{it.name=n.value;dirty=true};
-      const p=el('input','pr in');p.value=it.price;p.placeholder='$ precio';p.oninput=()=>{it.price=p.value;dirty=true};
-      const d=el('button','del','Eliminar');d.type='button';
-      d.onclick=()=>{if(confirm('¿Eliminar este producto?')){D.splice(i,1);dirty=true;render()}};
-      card.append(ph,n,p,d);
-    }else card.append(ph,el('p','nm',it.name),el('p','pr',it.price||'$ —'));
-    g.append(card);
-  });
+function catCard(g,c){
+  const f=c.items.find(x=>x.img),src=c.img||(f&&f.img);
+  const card=el(edit?'div':'a','card cat');card.dataset.id=c.id;
+  const ph=el('div','ph');
+  if(src){const im=new Image();im.src=src;im.alt=c.name;ph.append(im)}else ph.textContent=c.emo||'🍽️';
   if(edit){
-    const a=el('button','card add','+');a.type='button';a.setAttribute('aria-label','Agregar producto');
-    a.onclick=()=>{D.push({id:'p'+Date.now().toString(36),name:'Nuevo producto',emo:'🍽️',price:'',img:''});dirty=true;render();const c=g.children[D.length-1];if(c)c.scrollIntoView({behavior:'smooth',block:'center'})};
+    ph.append(el('span','up','Abrir'));ph.onclick=()=>{location.hash='cat-'+c.id};
+    const n=el('input','nm in');n.value=c.name;n.placeholder='Nombre';n.oninput=()=>{c.name=n.value;dirty=true};
+    const d=el('button','del','Eliminar');d.type='button';
+    d.onclick=()=>{if(confirm('¿Eliminar esta categoría y todos sus productos?')){C.splice(C.indexOf(c),1);dirty=true;render()}};
+    card.append(ph,n,d);
+  }else{card.href='#cat-'+c.id;card.append(ph,el('p','nm',c.name))}
+  g.append(card);
+}
+function prodCard(g,cat,it){
+  const card=el('div','card'),ph=el('div','ph');card.dataset.id=it.id;
+  if(it.img){const im=new Image();im.src=it.img;im.alt=it.name;ph.append(im)}else ph.textContent=it.emo||'🍽️';
+  if(edit){
+    const l=el('label','up','Cambiar foto'),f=document.createElement('input');
+    f.type='file';f.accept='image/*';f.hidden=true;f.onchange=()=>photo(it,f.files[0]);l.append(f);ph.append(l);
+    const n=el('input','nm in');n.value=it.name;n.placeholder='Nombre';n.oninput=()=>{it.name=n.value;dirty=true};
+    const p=el('input','pr in');p.value=it.price;p.placeholder='$ precio';p.oninput=()=>{it.price=p.value;dirty=true};
+    const d=el('button','del','Eliminar');d.type='button';
+    d.onclick=()=>{if(confirm('¿Eliminar este producto?')){cat.items.splice(cat.items.indexOf(it),1);dirty=true;render()}};
+    card.append(ph,n,p,d);
+  }else card.append(ph,el('p','nm',it.name),el('p','pr',it.price||'$ —'));
+  g.append(card);
+}
+function render(){
+  const g=$('#grid'),cat=curCat();g.textContent='';
+  g.className=cat||edit?'grid':'grid cats';
+  $('#hint').hidden=!edit;
+  $('#title').textContent=cat?cat.name:TITLES[view()];
+  if(cat)cat.items.forEach(it=>prodCard(g,cat,it));else C.forEach(c=>catCard(g,c));
+  if(edit){
+    const a=el('button','card add','+');a.type='button';a.setAttribute('aria-label',cat?'Agregar producto':'Agregar categoría');
+    a.onclick=()=>{
+      if(cat)cat.items.push({id:'p'+Date.now().toString(36),name:'Nuevo producto',emo:'🍽️',price:'',img:''});
+      else C.push(mk('c'+Date.now().toString(36),'Nueva categoría','🍽️'));
+      dirty=true;render();
+      const k=g.querySelectorAll('[data-id]');if(k.length)k[k.length-1].scrollIntoView({behavior:'smooth',block:'center'});
+    };
     g.append(a);
   }
 }
+(function(){
+  const g=$('#grid');let d=null,tm,sx=0,sy=0;
+  g.addEventListener('touchstart',e=>{
+    const c=e.target.closest('[data-id]');
+    if(!edit||!c||e.target.closest('input,button,label'))return;
+    const t=e.touches[0];sx=t.clientX;sy=t.clientY;
+    tm=setTimeout(()=>{d=c;c.classList.add('drag');if(navigator.vibrate)navigator.vibrate(25)},400);
+  },{passive:true});
+  g.addEventListener('touchmove',e=>{
+    const t=e.touches[0];
+    if(!d){if(Math.abs(t.clientX-sx)>8||Math.abs(t.clientY-sy)>8)clearTimeout(tm);return}
+    e.preventDefault();
+    if(t.clientY>innerHeight-90)scrollBy(0,12);else if(t.clientY<130)scrollBy(0,-12);
+    const o=document.elementFromPoint(t.clientX,t.clientY),c=o&&o.closest('[data-id]');
+    if(c&&c!==d&&c.parentNode===g){
+      const k=[...g.children];
+      if(k.indexOf(d)<k.indexOf(c))c.after(d);else c.before(d);
+    }
+  },{passive:false});
+  const end=()=>{
+    clearTimeout(tm);if(!d)return;
+    d.classList.remove('drag');
+    const ids=[...g.querySelectorAll('[data-id]')].map(x=>x.dataset.id),cat=curCat(),arr=cat?cat.items:C;
+    arr.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));
+    dirty=true;d=null;block=true;setTimeout(()=>{block=false},450);
+  };
+  g.addEventListener('touchend',end);g.addEventListener('touchcancel',end);
+  g.addEventListener('click',e=>{if(block){e.stopPropagation();e.preventDefault()}},true);
+  g.addEventListener('contextmenu',e=>{if(edit)e.preventDefault()});
+})();
 function photo(it,file){
   if(!file)return;
   const im=new Image(),u=URL.createObjectURL(file);
@@ -170,8 +235,10 @@ async function load(){
     let j;
     if(tok){const r=await fetch(API+'data.json',{headers:H()});if(r.ok)j=JSON.parse(dec((await r.json()).content))}
     if(!j){const r=await fetch('data.json?'+Date.now());if(r.ok)j=await r.json()}
-    D=j&&Array.isArray(j.items)?j.items:JSON.parse(JSON.stringify(DEF));
-  }catch(e){D=JSON.parse(JSON.stringify(DEF))}
+    if(j&&Array.isArray(j.categories))C=j.categories;
+    else if(j&&Array.isArray(j.items))C=[mk('c1','Productos','🍽️',j.items)];
+    else C=clone(DEF);
+  }catch(e){C=clone(DEF)}
   render();
 }
 async function put(path,b64,msg){
@@ -182,10 +249,10 @@ async function put(path,b64,msg){
 async function save(){
   const b=$('#save');b.disabled=true;b.textContent='Guardando…';
   try{
-    for(const it of D){if(it.img&&it.img.startsWith('data:')){
+    for(const c of C)for(const it of c.items){if(it.img&&it.img.startsWith('data:')){
       const path='img/'+it.id+'-'+Date.now().toString(36)+'.jpg';
       await put(path,it.img.split(',')[1],'Foto de '+it.name);it.img=path}}
-    await put('data.json',enc(JSON.stringify({items:D},null,1)),'Actualizar productos');
+    await put('data.json',enc(JSON.stringify({categories:C},null,1)),'Actualizar productos');
     dirty=false;toast('Guardado. Se verá en la página en 1 o 2 minutos');
   }catch(e){toast(e.message==='401'?'La clave ya no sirve, entrá de nuevo':'No se pudo guardar ('+e.message+')')}
   b.disabled=false;b.textContent='Guardar cambios';render();
@@ -193,7 +260,7 @@ async function save(){
 function enter(){
   if(!tok){$('#gate').hidden=false;$('#tok').focus();return}
   edit=true;document.body.classList.add('edit');$('#bar').hidden=false;$('#login').hidden=true;
-  location.hash='productos';route();render();
+  location.hash='productos';route();
 }
 $('#login').onclick=enter;
 $('#cancel').onclick=()=>{$('#gate').hidden=true};
@@ -210,5 +277,5 @@ $('#exit').onclick=async()=>{
   edit=false;dirty=false;document.body.classList.remove('edit');$('#bar').hidden=true;$('#login').hidden=false;await load();
 };
 $('#save').onclick=save;
-route();render();load();
+route();load();
 </script></body></html>
