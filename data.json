@@ -1,53 +1,35 @@
 {
- "items": [
+ "categories": [
   {
-   "id": "p1",
-   "name": "Pican 2",
+   "id": "c1",
+   "name": "Picadas",
    "emo": "🍽️",
-   "price": "$850",
-   "img": "img/p1-mxexlj7g.jpg"
+   "img": "",
+   "items": [
+    {"id": "p1", "name": "Pican 2", "emo": "🍽️", "price": "$850", "img": "img/p1-mxexlj7g.jpg"},
+    {"id": "p2", "name": "Pican 4", "emo": "🍟", "price": "$1050", "img": "img/p2-mxexqnci.jpg"},
+    {"id": "p3", "name": "Pican 6", "emo": "🥟", "price": "$1250", "img": "img/p3-mxexqqfj.jpg"},
+    {"id": "p4", "name": "Pican 8", "emo": "🧅", "price": "$1450", "img": "img/p4-mxexqsas.jpg"}
+   ]
   },
   {
-   "id": "p2",
-   "name": "Pican 4",
-   "emo": "🍟",
-   "price": "$1050",
-   "img": "img/p2-mxexqnci.jpg"
-  },
-  {
-   "id": "p3",
-   "name": "Pican 6",
-   "emo": "🥟",
-   "price": "$1250",
-   "img": "img/p3-mxexqqfj.jpg"
-  },
-  {
-   "id": "p4",
-   "name": "Pican 8",
-   "emo": "🧅",
-   "price": "$1450",
-   "img": "img/p4-mxexqsas.jpg"
-  },
-  {
-   "id": "p5",
-   "name": "Tequeños x 6",
-   "emo": "🫓",
-   "price": "$450",
-   "img": "img/p5-mxey2le4.jpg"
-  },
-  {
-   "id": "p6",
-   "name": "Tequeños x 12",
+   "id": "c2",
+   "name": "Tequeños",
    "emo": "🧀",
-   "price": "$750",
-   "img": "img/p6-mxey2nkb.jpg"
+   "img": "",
+   "items": [
+    {"id": "p5", "name": "Tequeños x 6", "emo": "🧀", "price": "$450", "img": "img/p5-mxey2le4.jpg"},
+    {"id": "p6", "name": "Tequeños x 12", "emo": "🧀", "price": "$750", "img": "img/p6-mxey2nkb.jpg"}
+   ]
   },
   {
-   "id": "p7",
-   "name": "Refrescos",
+   "id": "c3",
+   "name": "Bebidas",
    "emo": "🥤",
-   "price": "",
-   "img": ""
+   "img": "",
+   "items": [
+    {"id": "p7", "name": "Refrescos", "emo": "🥤", "price": "", "img": ""}
+   ]
   }
  ]
 }
